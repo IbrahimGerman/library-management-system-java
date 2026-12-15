@@ -1,3 +1,4 @@
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -30,9 +31,14 @@ public class Main {
             if (choice == 1) {
                 String title = readText("Enter title: ");
                 String author = readText("Enter author: ");
+                int currentYear = Year.now().getValue();
                 int year = readInt("Enter year (0 for current year): ");
+                while (year != 0 && (year < 1450 || year > currentYear)) {
+                    System.out.println("Please enter a valid year.");
+                    year = readInt("Enter year (0 for current year): ");
+                }
                 Book b;
-                if (year <= 0) {
+                if (year == 0) {
                     b = library.addBook(title, author);
                 } else {
                     b = library.addBook(title, author, year);
